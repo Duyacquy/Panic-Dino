@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#191140">
+<title>Scaredy Dino</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="menu">
+<canvas id="game" aria-label="Game screen: throw meteors away to protect the last dinosaur"></canvas>
+
+<div class="corner">
+  <button id="btn-skip" class="icon skip" hidden>Skip</button>
+  <button id="btn-pause" class="icon" aria-label="Pause" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+  </button>
+  <button id="btn-mute" class="icon" aria-label="Mute" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cross" d="m16 9.5 5 5m0-5-5 5"/></svg>
+  </button>
+</div>
+
+<main>
+  <section id="menu" class="intro">
+    <h1><span class="sr">Scaredy Dino</span><canvas id="title" aria-hidden="true"></canvas></h1>
+    <p>The last dinosaur on Earth just hatched. Terrible timing. You are God, and you feel a little bad about it.</p>
+    <button id="btn-start" class="big">Save the little one</button>
+    <button id="btn-intro" class="link" hidden>Watch the intro</button>
+  </section>
+
+  <section id="map" hidden>
+    <h2>Where is the sky falling today?</h2>
+    <div id="lands"></div>
+    <p class="foot"><span id="tally"></span> <button id="btn-back" class="link">Back to title</button></p>
+  </section>
+
+  <section id="card" aria-live="polite" hidden>
+    <p class="tag"><span id="card-no"></span></p>
+    <h2 id="card-name"></h2>
+    <div class="new">
+      <canvas id="card-icon" aria-hidden="true"></canvas>
+      <div><h3 id="card-title"></h3><p id="card-tip"></p></div>
+    </div>
+  </section>
+
+  <section id="pause" class="slab" hidden>
+    <h2>Time stands still</h2>
+    <p>The little one is holding their breath.</p>
+    <button id="btn-resume" class="big">Resume</button>
+    <button id="btn-quit" class="link">Leave to the map</button>
+  </section>
+
+  <section id="result" class="slab" hidden>
+    <div id="stars" role="img"><i></i><i></i><i></i></div>
+    <h2 id="result-title"></h2>
+    <p id="result-text"></p>
+    <dl>
+      <div><dt>Thrown</dt><dd id="stat-thrown">0</dd></div>
+      <div><dt>Smashed</dt><dd id="stat-smash">0</dd></div>
+      <div><dt>Fear</dt><dd id="stat-fear">0%</dd></div>
+      <div><dt>Extinctions</dt><dd id="stat-lost">0</dd></div>
+    </dl>
+    <div class="acts">
+      <button id="btn-next" class="big">Next level</button>
+      <button id="btn-again" class="big">Play again</button>
+      <button id="btn-map" class="link">Map</button>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/dino.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/world.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
